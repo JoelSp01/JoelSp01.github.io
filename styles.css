@@ -233,9 +233,24 @@ p {
   cursor: pointer;
   padding: var(--e4) var(--e8);
   border-radius: var(--radio-enlace);
+  color: var(--pizarra);
+  position: relative;
+  margin-left: var(--e4);
+}
+
+/* Divisor fino: el idioma es un ajuste, no una sección */
+.idioma::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--e12, 0.75rem) * -1);
+  top: 25%;
+  height: 50%;
+  width: 1px;
+  background: var(--linea);
 }
 
 .idioma:hover {
+  color: var(--tinta);
   background: var(--niebla);
 }
 
@@ -1132,7 +1147,7 @@ p {
 
 /* ---------- Adaptación ---------- */
 @media (max-width: 52rem) {
-  .barra__enlaces a:not(.pildora) {
+  .barra__enlaces a:not(.barra__contacto) {
     display: none;
   }
 
