@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sistema de diseño, Joel Sánchez</title>
+    <meta name="robots" content="noindex" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..700&family=Instrument+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="marco cabecera">
+      <a class="marca" href="index.html">Joel Sánchez</a>
+      <nav class="nav" aria-label="Principal">
+        <a href="index.html">Volver al sitio</a>
+      </nav>
+    </header>
+
+    <main class="marco">
+      <section class="portada" style="grid-template-columns: 1fr; padding-bottom: var(--e16)">
+        <div class="portada__texto">
+          <h1>Sistema de diseño</h1>
+          <p style="max-width: 46ch">
+            Las piezas con las que está hecho este sitio. Todo sale de las variables definidas al inicio de
+            <code>styles.css</code>: cambiar un valor ahí lo cambia en todas partes.
+          </p>
+        </div>
+      </section>
+
+      <section class="seccion">
+        <h2>Color</h2>
+        <div class="muestras">
+          <div class="muestra">
+            <i style="background: var(--papel); border-bottom: 1px solid var(--linea)"></i>
+            <div><b>Papel</b><span>#f1f3f6</span><span>Fondo de la página</span></div>
+          </div>
+          <div class="muestra">
+            <i style="background: var(--hoja); border-bottom: 1px solid var(--linea)"></i>
+            <div><b>Hoja</b><span>#ffffff</span><span>Superficies elevadas</span></div>
+          </div>
+          <div class="muestra">
+            <i style="background: var(--tinta)"></i>
+            <div><b>Tinta</b><span>#101b36</span><span>Texto y bloques fuertes</span></div>
+          </div>
+          <div class="muestra">
+            <i style="background: var(--tinta-suave)"></i>
+            <div><b>Tinta suave</b><span>#47526d</span><span>Texto secundario</span></div>
+          </div>
+          <div class="muestra">
+            <i style="background: var(--senal)"></i>
+            <div><b>Señal</b><span>#ffc400</span><span>Acento y acción principal</span></div>
+          </div>
+          <div class="muestra">
+            <i style="background: var(--ok)"></i>
+            <div><b>Conectado</b><span>#0b7a5e</span><span>Estado con señal</span></div>
+          </div>
+          <div class="muestra">
+            <i style="background: var(--corte)"></i>
+            <div><b>Corte</b><span>#c2382b</span><span>Estado sin señal</span></div>
+          </div>
+          <div class="muestra">
+            <i style="background: var(--linea)"></i>
+            <div><b>Línea</b><span>#cdd4df</span><span>Divisores</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="seccion">
+        <h2>Tipografía</h2>
+        <div class="especimen">
+          <div>
+            <small>Bricolage Grotesque 600<br />Titular, --t-xxl</small>
+            <span style="font-family: var(--display); font-weight: 600; font-size: var(--t-xxl); line-height: 1; letter-spacing: -0.02em; font-stretch: 88%"
+              >Sin señal</span
+            >
+          </div>
+          <div>
+            <small>Bricolage Grotesque 600<br />Sección, --t-xl</small>
+            <span style="font-family: var(--display); font-weight: 600; font-size: var(--t-xl); line-height: 1.05; letter-spacing: -0.02em"
+              >Trabajo en producción</span
+            >
+          </div>
+          <div>
+            <small>Bricolage Grotesque 600<br />Subtítulo, --t-l</small>
+            <span style="font-family: var(--display); font-weight: 600; font-size: var(--t-l); line-height: 1.1"
+              >Reintentar no debe duplicar</span
+            >
+          </div>
+          <div>
+            <small>Instrument Sans 400<br />Texto, --t-m</small>
+            <span>El reporte se guarda en el teléfono y se envía solo cuando vuelve la cobertura.</span>
+          </div>
+          <div>
+            <small>Instrument Sans 400<br />Apoyo, --t-s y --t-xs</small>
+            <span style="font-size: var(--t-s); color: var(--tinta-suave)"
+              >Node.js, TypeScript, PostgreSQL, Redis</span
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="seccion">
+        <h2>Componentes</h2>
+        <div class="especimen">
+          <div>
+            <small>Botones sobre papel</small>
+            <div class="fila-componentes">
+              <a class="boton boton--lleno" href="#">Ver el trabajo</a>
+              <a class="boton boton--linea" href="#">Escribirme por LinkedIn</a>
+              <button class="boton boton--lleno" disabled>Deshabilitado</button>
+            </div>
+          </div>
+          <div>
+            <small>Botones sobre tinta</small>
+            <div class="fila-componentes sobre-tinta">
+              <button class="boton boton--senal" type="button">Enviar un reporte</button>
+              <button class="boton boton--fantasma" type="button">Reenviar el último</button>
+            </div>
+          </div>
+          <div>
+            <small>Interruptor</small>
+            <div class="fila-componentes sobre-tinta">
+              <button class="interruptor" type="button" role="switch" aria-checked="false">
+                <span>Sin señal</span><span class="interruptor__riel" aria-hidden="true"></span>
+              </button>
+              <button class="interruptor" type="button" role="switch" aria-checked="true">
+                <span>Con señal</span><span class="interruptor__riel" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+          <div>
+            <small>Fila de reporte</small>
+            <div class="sobre-tinta" style="display: grid; gap: var(--e2); max-width: 22rem; color: #fff">
+              <div class="reporte reporte--pendiente"><span>Reporte 1</span><span class="reporte__clave">a3f9-1c</span></div>
+              <div class="reporte reporte--registrado"><span>Reporte 2</span><span class="reporte__clave">7be0-42</span></div>
+            </div>
+          </div>
+          <div>
+            <small>Cifra</small>
+            <ul class="cifras" style="margin-top: 0; max-width: 30rem">
+              <li><strong>190.000+</strong><span>órdenes de pago procesadas</span></li>
+            </ul>
+          </div>
+          <div>
+            <small>Lista de hechos</small>
+            <ul class="hechos">
+              <li>Cada punto abre con una marca amarilla y no pasa de tres líneas.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="seccion">
+        <h2>Reglas</h2>
+        <ul class="hechos">
+          <li>El amarillo marca una sola cosa por pantalla: la acción principal o el dato que importa.</li>
+          <li>La tinta en bloque se reserva para lo interactivo y para el cierre de la página.</li>
+          <li>Espacios en múltiplos de 4 px, de --e1 a --e24. Radios: 6, 14 y 26 px según el tamaño de la pieza.</li>
+          <li>El movimiento responde a una acción de quien visita. Lo único automático es la entrada de la portada.</li>
+          <li>Con «reducir movimiento» activado en el sistema, las animaciones se apagan.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="contacto" style="padding-top: var(--e8)">
+      <div class="marco">
+        <div class="pie" style="margin-top: 0; border-top: 0; padding-top: 0">
+          <span>© 2026 Joel Sánchez</span>
+          <a href="index.html">Volver al sitio</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

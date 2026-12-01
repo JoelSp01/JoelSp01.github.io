@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Joel Sánchez, desarrollador backend</title>
+    <meta
+      name="description"
+      content="Desarrollador backend en Ecuador. Node.js, TypeScript y PostgreSQL en plataformas de tránsito, facturación electrónica y reportes de campo que operan en producción."
+    />
+    <meta property="og:title" content="Joel Sánchez, desarrollador backend" />
+    <meta
+      property="og:description"
+      content="Sistemas que no pierden un dato aunque se caiga la señal."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#101b36" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101b36'/%3E%3Cpath d='M38 14v26a10 10 0 0 1-20 0' fill='none' stroke='%23ffc400' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..700&family=Instrument+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="marco cabecera">
+      <a class="marca" href="#inicio">Joel Sánchez</a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#trabajo" data-en="Work">Trabajo</a>
+        <a href="#enfoque" data-en="Approach">Enfoque</a>
+        <a href="#contacto" data-en="Contact">Contacto</a>
+        <button class="idioma" type="button" id="idioma" aria-label="Switch to English">EN</button>
+      </nav>
+    </header>
+
+    <main id="inicio">
+      <section class="marco portada">
+        <div class="portada__texto">
+          <h1 class="entra" style="--i: 0" data-en="Systems that don't lose a record when the signal drops.">
+            Sistemas que no pierden un dato aunque se caiga la señal.
+          </h1>
+          <p
+            class="entra"
+            style="--i: 1"
+            data-en="I'm Joel Sánchez, a backend developer in Ibarra, Ecuador. I work with Node.js, TypeScript and PostgreSQL on platforms already running in production: traffic, e-invoicing and field reporting."
+          >
+            Soy Joel Sánchez, desarrollador backend en Ibarra, Ecuador. Trabajo con Node.js, TypeScript y PostgreSQL en
+            plataformas que ya operan en producción: tránsito, facturación electrónica y reportes de campo.
+          </p>
+          <div class="portada__acciones entra" style="--i: 2">
+            <a class="boton boton--lleno" href="#trabajo" data-en="See the work">Ver el trabajo</a>
+            <a
+              class="boton boton--linea"
+              href="https://www.linkedin.com/in/joelsanchezp/"
+              rel="noopener"
+              data-en="Message me on LinkedIn"
+              >Escribirme por LinkedIn</a
+            >
+          </div>
+        </div>
+
+        <section class="cola entra" style="--i: 3" id="cola" data-senal="no" aria-labelledby="cola-titulo">
+          <div class="cola__cabeza">
+            <h2 id="cola-titulo" data-en="A report with no coverage">Un reporte sin cobertura</h2>
+            <button class="interruptor" type="button" role="switch" aria-checked="false" id="senal">
+              <span id="senal-texto" data-en="No signal">Sin señal</span>
+              <span class="interruptor__riel" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="carriles">
+            <div class="carril">
+              <h3><span data-en="On the phone">En el teléfono</span><span id="cuenta-telefono">0</span></h3>
+              <ul id="telefono"></ul>
+              <p class="carril__vacio" id="telefono-vacio" data-en="Nothing waiting.">Nada pendiente.</p>
+            </div>
+            <div class="carril">
+              <h3><span data-en="On the server">En el servidor</span><span id="cuenta-servidor">0</span></h3>
+              <ul id="servidor"></ul>
+              <p class="carril__vacio" id="servidor-vacio" data-en="Nothing received yet.">Aún no llega nada.</p>
+            </div>
+          </div>
+
+          <div class="cola__pie">
+            <button class="boton boton--senal" type="button" id="reportar" data-en="Send a report">
+              Enviar un reporte
+            </button>
+            <button class="boton boton--fantasma" type="button" id="reenviar" data-en="Resend the last one">
+              Reenviar el último
+            </button>
+          </div>
+          <p class="cola__estado" id="estado" role="status" aria-live="polite"></p>
+        </section>
+      </section>
+
+      <section class="marco seccion" id="trabajo">
+        <h2 data-en="Work in production">Trabajo en producción</h2>
+
+        <article class="caso">
+          <div>
+            <h3>SIGTRA</h3>
+            <p
+              class="caso__que"
+              data-en="Traffic and vehicle inspection platform for the municipality of Latacunga. It replaces the previous system, AXIS 4.0. Built at PapagayoDev, where I am the project's second-largest contributor."
+            >
+              Plataforma de tránsito y revisión técnica vehicular del GAD de Latacunga. Reemplaza al sistema anterior,
+              AXIS 4.0. Hecha en PapagayoDev, donde soy el segundo mayor contribuidor del proyecto.
+            </p>
+            <ul class="cifras">
+              <li>
+                <strong>190.000+</strong><span data-en="payment orders processed">órdenes de pago procesadas</span>
+              </li>
+              <li><strong>93.000+</strong><span data-en="vehicles registered">vehículos registrados</span></li>
+              <li>
+                <strong>3.900+</strong
+                ><span data-en="vehicle certificates issued through the national transit agency (ANT)"
+                  >certificados vehiculares emitidos con la ANT</span
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <ul class="hechos">
+              <li
+                data-en="Rules engine that grades vehicle inspections from MAHA test equipment. If a reading is missing or doubtful, the vehicle does not pass."
+              >
+                Motor de reglas que califica la revisión vehicular con equipos MAHA. Si falta una lectura o hay duda, el
+                vehículo no aprueba.
+              </li>
+              <li
+                data-en="XML integration with the ANT to issue vehicle certificates, and payment plans in installments driven by a state machine."
+              >
+                Integración por XML con la ANT para emitir certificados, y convenios de pago por cuotas con máquina de
+                estados.
+              </li>
+              <li
+                data-en="Two-factor sign-in, secrets encrypted with AES-256-GCM and permissions that change without redeploying."
+              >
+                Inicio de sesión en dos pasos, secretos cifrados con AES-256-GCM y permisos que cambian sin redesplegar.
+              </li>
+              <li
+                data-en="Evidence stored on a local NAS with a backup in AWS S3 behind a circuit breaker, so an outage in one never blocks the counter."
+              >
+                Evidencias en un NAS local con respaldo en AWS S3 detrás de un circuit breaker, para que la caída de uno
+                no detenga la ventanilla.
+              </li>
+              <li
+                data-en="Lead author of the Android app used by field officers: tickets with photo evidence and Bluetooth receipt printing."
+              >
+                Autor principal de la app Android del personal de campo: infracciones con evidencia fotográfica e
+                impresión Bluetooth de comprobantes.
+              </li>
+            </ul>
+            <p class="pila">
+              <b>Stack</b> Node.js, TypeScript, Express, Sequelize, MySQL, Redis, Angular, Kotlin, Docker, AWS S3
+            </p>
+          </div>
+        </article>
+
+        <article class="campo">
+          <div class="campo__cabeza">
+            <div>
+              <h3 data-en="Field reporting platform">Plataforma de reportes de campo</h3>
+              <p
+                class="caso__que"
+                data-en="Patrols were coordinating incidents over WhatsApp. I designed and built the replacement end to end: an app that works without coverage and a live console for command. Ready for its pilot."
+              >
+                Las patrullas coordinaban sus novedades por WhatsApp. Diseñé y construí el reemplazo de punta a punta:
+                una app que funciona sin cobertura y una consola en vivo para el mando. Lista para su piloto.
+              </p>
+            </div>
+            <ul class="hechos">
+              <li
+                data-en="The report is saved on the phone and sends itself when coverage returns. The demo at the top of this page shows that behaviour."
+              >
+                El reporte se guarda en el teléfono y se envía solo cuando vuelve la cobertura. La demostración del
+                inicio de esta página muestra ese comportamiento.
+              </li>
+              <li
+                data-en="Live alerts carry no data. The channel only says something changed; the detail is requested from the server, which decides who may see it."
+              >
+                Los avisos en vivo no llevan datos. Por el canal solo viaja que algo cambió; el detalle se pide al
+                servidor, que decide quién puede verlo.
+              </li>
+              <li data-en="291 automated tests across the API and the app.">
+                291 pruebas automáticas entre la API y la app.
+              </li>
+            </ul>
+          </div>
+
+          <div class="campo__capturas">
+            <figure>
+              <img
+                src="assets/campo-consola.webp"
+                width="1280"
+                height="800"
+                loading="lazy"
+                alt="Consola de operaciones con una novedad activa y contadores por estado"
+              />
+              <figcaption data-en="Command console">Consola del mando</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="assets/campo-reporte.webp"
+                width="560"
+                height="1212"
+                loading="lazy"
+                alt="Formulario de reporte en el teléfono con tipos de evento y captura de GPS"
+              />
+              <figcaption data-en="Report form">Formulario de reporte</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="assets/campo-chat.webp"
+                width="560"
+                height="1212"
+                loading="lazy"
+                alt="Canal de mensajes en el teléfono con confirmación de lectura"
+              />
+              <figcaption data-en="Live channel">Canal en vivo</figcaption>
+            </figure>
+          </div>
+          <p class="pila">
+            <b>Stack</b> NestJS, React, PostgreSQL, WebSockets con Centrifugo, PWA con IndexedDB
+          </p>
+          <p class="nota" data-en="Screenshots use test data. Institutional details are hidden.">
+            Las capturas usan datos de prueba. Los datos de la institución están ocultos.
+          </p>
+        </article>
+
+        <div class="filas">
+          <article class="fila">
+            <h3>Vuelo</h3>
+            <p
+              data-en="E-invoicing engine that issues documents to Ecuador's tax authority (SRI) with digital signature and queues. I started the project, made issuing idempotent so a retry never produces a duplicate invoice, and migrated it from MySQL to PostgreSQL."
+            >
+              Motor de facturación electrónica que emite ante el SRI con firma digital y colas. Inicié el proyecto, hice
+              la emisión idempotente para que un reintento nunca genere una factura duplicada y lo migré de MySQL a
+              PostgreSQL.
+            </p>
+            <p class="pila">Node.js, TypeScript, PostgreSQL, Redis</p>
+          </article>
+          <article class="fila">
+            <h3>Trackly</h3>
+            <p
+              data-en="Internal platform for hours, staff loans and leave. I am its largest contributor: I defined the architecture, mentored junior developers, removed N+1 queries and made approvals atomic so two reviewers cannot collide."
+            >
+              Plataforma interna de horas, créditos y permisos. Soy su mayor contribuidor: definí la arquitectura, di
+              mentoría a desarrolladores junior, eliminé consultas N+1 e hice atómicas las aprobaciones para que dos
+              revisores no choquen.
+            </p>
+            <p class="pila">Next.js, Prisma, PostgreSQL, Docker</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="marco seccion" id="enfoque">
+        <h2 data-en="How I build">Cómo construyo</h2>
+        <div class="principios">
+          <div>
+            <h3 data-en="Retrying must not duplicate">Reintentar no debe duplicar</h3>
+            <p
+              data-en="Networks fail and people tap twice. Every operation that moves money or creates a record carries its own key, so the second attempt returns the first result."
+            >
+              Las redes fallan y la gente toca dos veces. Cada operación que mueve dinero o crea un registro lleva su
+              propia clave, y el segundo intento devuelve el primer resultado.
+            </p>
+          </div>
+          <div>
+            <h3 data-en="The server decides">El servidor decide</h3>
+            <p
+              data-en="Whatever the phone or the browser sends is a request, never a fact. Scope, roles and who owns a record are resolved on the backend."
+            >
+              Lo que manda el teléfono o el navegador es un pedido, nunca un hecho. El alcance, los roles y a quién
+              pertenece un registro se resuelven en el backend.
+            </p>
+          </div>
+          <div>
+            <h3 data-en="When in doubt, fail closed">Ante la duda, falla cerrado</h3>
+            <p
+              data-en="If a reading is missing or a service does not answer, the system denies, records why and lets a person decide."
+            >
+              Si falta una lectura o un servicio no responde, el sistema niega, registra el motivo y deja que una
+              persona decida.
+            </p>
+          </div>
+        </div>
+
+        <div class="formacion">
+          <h3 data-en="Background">Formación</h3>
+          <ul>
+            <li data-en="B.Eng. in Information Technology, Pontificia Universidad Católica del Ecuador (2020–2024)">
+              Ingeniería en Tecnologías de la Información, Pontificia Universidad Católica del Ecuador (2020–2024)
+            </li>
+            <li>Microsoft Certified: Azure Fundamentals</li>
+            <li data-en="Currently preparing AWS Solutions Architect Associate (SAA-C03)">
+              En preparación: AWS Solutions Architect Associate (SAA-C03)
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="contacto" id="contacto">
+      <div class="marco">
+        <h2 data-en="Let's talk about your backend.">Hablemos de tu backend.</h2>
+        <p
+          data-en="I'm looking for a team where I can keep growing as a backend engineer, remote or in Ecuador."
+        >
+          Busco un equipo donde seguir creciendo como ingeniero backend, en remoto o en Ecuador.
+        </p>
+        <div class="contacto__acciones">
+          <a class="boton boton--senal" href="https://www.linkedin.com/in/joelsanchezp/" rel="noopener">LinkedIn</a>
+          <a class="boton boton--fantasma" href="https://github.com/JoelSp01" rel="noopener">GitHub</a>
+          <a class="boton boton--fantasma" href="mailto:joeldesarrollador@gmail.com" data-en="Email">Correo</a>
+        </div>
+        <div class="pie">
+          <span>© 2026 Joel Sánchez</span>
+          <a href="sistema.html" data-en="Design system of this site">Sistema de diseño de este sitio</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
