@@ -9,173 +9,147 @@
       content="Soy Joel, desarrollador backend de Ibarra, Ecuador. Construyo el software que usa la gente que trabaja en la calle: agentes de tránsito, patrullas y ventanillas."
     />
     <meta property="og:title" content="Joel Sánchez, desarrollador backend" />
-    <meta
-      property="og:description"
-      content="Construyo el software que usa la gente que trabaja en la calle."
-    />
+    <meta property="og:description" content="Software para la gente que trabaja en la calle." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://joelsp01.github.io/assets/joel.webp" />
-    <meta name="theme-color" content="#101b36" />
+    <meta property="og:url" content="https://joelsp01.github.io/" />
+    <meta property="og:image" content="https://joelsp01.github.io/assets/tarjeta.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ffffff" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101b36'/%3E%3Cpath d='M38 14v26a10 10 0 0 1-20 0' fill='none' stroke='%23ffc400' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d1d1f'/%3E%3Cpath d='M38 15v25a10 10 0 0 1-20 0' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..700&family=Instrument+Sans:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <header class="marco cabecera">
-      <a class="marca" href="#inicio">Joel Sánchez</a>
-      <nav class="nav" aria-label="Principal">
-        <a href="#sobre-mi" data-en="About me">Sobre mí</a>
-        <a href="#aportes" data-en="Work">Trabajo</a>
-        <a href="#contacto" data-en="Contact">Contacto</a>
-        <button class="idioma" type="button" id="idioma" aria-label="Switch to English">EN</button>
-      </nav>
-    </header>
+    <nav class="barra" aria-label="Principal">
+      <div class="marco--amplio barra__dentro">
+        <a class="barra__nombre" href="#inicio">Joel Sánchez</a>
+        <div class="barra__enlaces">
+          <a href="#trabajo" data-en="Work">Trabajo</a>
+          <a href="#sobre-mi" data-en="About me">Sobre mí</a>
+          <a href="#idea" data-en="How I think">Cómo pienso</a>
+          <button class="idioma" type="button" id="idioma" aria-label="Switch to English">EN</button>
+          <a class="pildora pildora--azul pildora--chica" href="#contacto" data-en="Let's talk">Hablemos</a>
+        </div>
+      </div>
+    </nav>
 
     <main id="inicio">
-      <section class="marco portada portada--persona">
-        <div class="portada__texto">
-          <h1 class="entra" style="--i: 0" data-en="Hi, I'm Joel.">Hola, soy Joel.</h1>
+      <header class="heroe">
+        <div class="marco">
+          <p class="heroe__kicker sube" style="--i: 0">Joel Sánchez</p>
+          <h1 class="sube" style="--i: 1" data-en="Software for people who work on the street.">
+            Software para la gente que trabaja en la calle.
+          </h1>
           <p
-            class="portada__frase entra"
-            style="--i: 1"
-            data-en="I build the software used by people who work out on the street: traffic officers, patrols, clerks at a service counter."
-          >
-            Construyo el software que usa la gente que trabaja en la calle: agentes de tránsito, patrullas, cajeros de
-            ventanilla.
-          </p>
-          <p
-            class="entra"
+            class="heroe__bajada sube"
             style="--i: 2"
-            data-en="Backend developer from Ibarra, Ecuador. I like systems that keep working on a bad day, and I care more about whether people can actually use them than about how clever the code is."
+            data-en="I'm a backend developer from Ibarra, Ecuador. I build systems for traffic officers, patrols and service counters, made to keep working on a bad day."
           >
-            Desarrollador backend de Ibarra, Ecuador. Me gustan los sistemas que siguen funcionando en un mal día, y me
-            importa más que la gente pueda usarlos que lo ingenioso que sea el código.
+            Soy desarrollador backend de Ibarra, Ecuador. Construyo sistemas para agentes de tránsito, patrullas y
+            ventanillas, hechos para seguir funcionando en un mal día.
           </p>
-          <div class="portada__acciones entra" style="--i: 3">
-            <a class="boton boton--lleno" href="#aportes" data-en="See what I've built">Ver en qué he trabajado</a>
-            <a
-              class="boton boton--linea"
-              href="https://www.linkedin.com/in/joelsanchezp/"
-              rel="noopener"
-              data-en="Message me on LinkedIn"
+          <div class="heroe__acciones sube" style="--i: 3">
+            <a class="pildora pildora--azul" href="#trabajo" data-en="See my work">Ver mi trabajo</a>
+            <a href="https://www.linkedin.com/in/joelsanchezp/" rel="noopener" data-en="Message me on LinkedIn"
               >Escribirme por LinkedIn</a
             >
           </div>
         </div>
 
-        <figure class="retrato entra" style="--i: 2">
-          <img src="assets/joel.webp" width="640" height="640" alt="Retrato de Joel Sánchez" />
-          <figcaption data-en="Ibarra, Ecuador">Ibarra, Ecuador</figcaption>
-        </figure>
-      </section>
-
-      <section class="marco seccion sobre" id="sobre-mi">
-        <h2 data-en="Who I am">Quién soy</h2>
-        <div class="sobre__texto">
-          <p
-            data-en="I started building systems for real clients while I was still studying IT engineering at PUCE in Ibarra. The first ones were small: an internal credit system for the university, inventory and costing for a local business. That's where I learned that software is only finished when someone uses it without calling you."
-          >
-            Empecé a construir sistemas para clientes reales mientras estudiaba Ingeniería en TI en la PUCE de Ibarra.
-            Los primeros eran pequeños: un sistema de crédito interno para la universidad, inventario y costos para un
-            negocio local. Ahí aprendí que el software recién está terminado cuando alguien lo usa sin llamarte.
-          </p>
-          <p
-            data-en="Since 2025 I've worked at PapagayoDev, where I spend my days on the backend of platforms for public institutions. It's work where a mistake isn't a bug report: it's a citizen charged twice or an officer who can't issue a ticket."
-          >
-            Desde 2025 trabajo en PapagayoDev, donde paso mis días en el backend de plataformas para instituciones
-            públicas. Es un trabajo en el que un error no es un reporte de bug: es un ciudadano al que le cobraron dos
-            veces o un agente que no puede emitir una boleta.
-          </p>
-          <p
-            data-en="What I enjoy most is the part before the code: sitting down with whoever will use the system and finding out what really makes them lose time. I've mentored junior developers and I like explaining things until they click."
-          >
-            Lo que más disfruto es lo que pasa antes del código: sentarme con quien va a usar el sistema y descubrir qué
-            le hace perder tiempo de verdad. He acompañado a desarrolladores junior y me gusta explicar hasta que la
-            idea hace clic.
-          </p>
+        <div class="escenario" id="escenario">
+          <div class="escenario__pantalla" data-paralaje="0.04">
+            <img
+              src="assets/campo-mapa.webp"
+              width="1280"
+              height="800"
+              alt="Mapa de operaciones con una novedad marcada sobre Ecuador"
+            />
+          </div>
+          <div class="escenario__telefono escenario__telefono--izq" data-paralaje="-0.09">
+            <img src="assets/campo-reporte.webp" width="560" height="1212" alt="Formulario de reporte en el teléfono" />
+          </div>
+          <div class="escenario__telefono escenario__telefono--der" data-paralaje="-0.14">
+            <img src="assets/campo-chat.webp" width="560" height="1212" alt="Canal de mensajes en el teléfono" />
+          </div>
+          <div class="capsula">
+            <div>
+              <b data-en="Open to a new team">Abierto a un nuevo equipo</b>
+              <span data-en="Remote or in Ecuador">En remoto o en Ecuador</span>
+            </div>
+            <a class="pildora pildora--azul pildora--chica" href="#contacto" data-en="Contact">Contactar</a>
+          </div>
         </div>
-        <dl class="ficha">
-          <div>
-            <dt data-en="Today">Hoy</dt>
-            <dd data-en="Backend developer at PapagayoDev">Desarrollador backend en PapagayoDev</dd>
-          </div>
-          <div>
-            <dt data-en="I work with">Trabajo con</dt>
-            <dd>Node.js, TypeScript, NestJS, PostgreSQL, React</dd>
-          </div>
-          <div>
-            <dt data-en="Studied">Estudié</dt>
-            <dd data-en="IT Engineering, PUCE (2020–2024)">Ingeniería en TI, PUCE (2020–2024)</dd>
-          </div>
-          <div>
-            <dt data-en="Right now">Ahora mismo</dt>
-            <dd
-              data-en="Building Flama, a tool for gas delivery routes, and preparing the AWS Solutions Architect certification"
-            >
-              Construyendo Flama, una herramienta para las rutas de reparto de gas, y preparando la certificación AWS
-              Solutions Architect
-            </dd>
-          </div>
-          <div>
-            <dt data-en="Looking for">Busco</dt>
-            <dd data-en="A backend team to grow with, remote or in Ecuador">
-              Un equipo de backend donde crecer, en remoto o en Ecuador
-            </dd>
-          </div>
-        </dl>
-      </section>
+        <p class="nota-capturas marco" data-en="A platform I built for field reporting. Screenshots use test data.">
+          Una plataforma que construí para reportes de campo. Las capturas usan datos de prueba.
+        </p>
+      </header>
 
-      <section class="marco seccion" id="aportes">
-        <h2 data-en="What I've contributed to">En qué he aportado</h2>
+      <nav class="anclas marco" aria-label="Secciones">
+        <a href="#trabajo" data-en="What I've built">En qué he aportado</a>
+        <a href="#sobre-mi" data-en="Who I am">Quién soy</a>
+        <a href="#idea" data-en="How I think">Cómo pienso</a>
+        <a href="#contacto" data-en="Contact">Contacto</a>
+      </nav>
 
-        <div class="aportes">
-          <article class="aporte">
-            <h3 data-en="A city's traffic system">El tránsito de una ciudad</h3>
-            <p
-              data-en="Latacunga runs its traffic services and vehicle inspections on SIGTRA, a platform where I'm one of the two main developers. More than 190,000 payment orders and 93,000 vehicles have gone through it. I also wrote the Android app officers carry on the street."
-            >
-              Latacunga gestiona su tránsito y su revisión vehicular con SIGTRA, una plataforma en la que soy uno de los
-              dos desarrolladores principales. Por ella han pasado más de 190.000 órdenes de pago y 93.000 vehículos.
-              También escribí la app Android que los agentes llevan en la calle.
-            </p>
-            <details>
-              <summary data-en="The technical side">La parte técnica</summary>
-              <ul class="hechos">
-                <li
-                  data-en="Rules engine that grades inspections from MAHA test equipment; if a reading is missing, the vehicle does not pass."
-                >
-                  Motor de reglas que califica la revisión con equipos MAHA; si falta una lectura, el vehículo no
-                  aprueba.
-                </li>
-                <li data-en="XML integration with the national transit agency (ANT): more than 3,900 certificates issued.">
-                  Integración por XML con la ANT: más de 3.900 certificados emitidos.
-                </li>
-                <li data-en="Two-factor sign-in, secrets encrypted with AES-256-GCM, evidence backed up to AWS S3.">
-                  Inicio de sesión en dos pasos, secretos cifrados con AES-256-GCM y evidencias con respaldo en AWS S3.
-                </li>
-                <li>Node.js, TypeScript, Express, MySQL, Redis, Angular, Kotlin, Docker</li>
-              </ul>
-            </details>
+      <section class="banda" id="trabajo">
+        <div class="marco--amplio cabeza" data-aparece>
+          <h2 data-en="What I've contributed to.">En qué he aportado.</h2>
+          <a href="https://www.linkedin.com/in/joelsanchezp/" rel="noopener" data-en="Full history on LinkedIn"
+            >Trayectoria completa en LinkedIn</a
+          >
+        </div>
+
+        <div class="carrusel" id="carrusel" tabindex="0" aria-label="Proyectos">
+          <article class="rasgo" data-aparece>
+            <div class="rasgo__texto">
+              <span class="rasgo__etiqueta" data-en="In production">En producción</span>
+              <h3 data-en="A city's traffic runs through here.">El tránsito de una ciudad pasa por aquí.</h3>
+              <p
+                data-en="Latacunga runs its traffic services and vehicle inspections on SIGTRA. I'm one of its two main developers and I wrote the Android app officers carry on the street."
+              >
+                Latacunga gestiona su tránsito y su revisión vehicular con SIGTRA. Soy uno de sus dos desarrolladores
+                principales y escribí la app Android que los agentes llevan en la calle.
+              </p>
+              <p class="rasgo__pila">Node.js, TypeScript, MySQL, Redis, Angular, Kotlin</p>
+            </div>
+            <div class="rasgo__visual">
+              <dl class="cifras">
+                <div>
+                  <dd data-cuenta="190000">190.000+</dd>
+                  <dt data-en="payment orders">órdenes de pago</dt>
+                </div>
+                <div>
+                  <dd data-cuenta="93000">93.000+</dd>
+                  <dt data-en="vehicles">vehículos</dt>
+                </div>
+                <div>
+                  <dd data-cuenta="3900">3.900+</dd>
+                  <dt data-en="certificates issued with the transit agency">certificados con la ANT</dt>
+                </div>
+              </dl>
+            </div>
           </article>
 
-          <article class="aporte">
-            <h3 data-en="Reports from places with no signal">Reportes desde donde no hay señal</h3>
-            <p
-              data-en="Field patrols were coordinating over WhatsApp, with photos lost in the chat. I designed and built their replacement on my own: an app that works without coverage and a console where command sees everything live. It's ready for its pilot."
-            >
-              Unas patrullas de campo se coordinaban por WhatsApp, con fotos que se perdían en el chat. Diseñé y
-              construí yo solo el reemplazo: una app que funciona sin cobertura y una consola donde el mando ve todo en
-              vivo. Está lista para su piloto.
-            </p>
-            <div class="aporte__capturas">
+          <article class="rasgo" data-aparece style="--i: 1">
+            <div class="rasgo__texto">
+              <span class="rasgo__etiqueta" data-en="Ready for its pilot">Lista para su piloto</span>
+              <h3 data-en="Reports from places with no signal.">Reportes desde donde no hay señal.</h3>
+              <p
+                data-en="Field patrols were coordinating over WhatsApp. I designed and built the replacement on my own: an app that works without coverage and a console where command sees everything live."
+              >
+                Unas patrullas de campo se coordinaban por WhatsApp. Diseñé y construí yo solo el reemplazo: una app
+                que funciona sin cobertura y una consola donde el mando ve todo en vivo.
+              </p>
+              <p class="rasgo__pila" data-en="NestJS, React, PostgreSQL, WebSockets · 291 automated tests">
+                NestJS, React, PostgreSQL, WebSockets · 291 pruebas automáticas
+              </p>
+            </div>
+            <div class="rasgo__visual rasgo__visual--capturas">
               <img
                 src="assets/campo-consola.webp"
                 width="1280"
@@ -184,146 +158,202 @@
                 alt="Consola de operaciones con una novedad activa"
               />
               <img
-                src="assets/campo-reporte.webp"
+                src="assets/campo-registrada.webp"
                 width="560"
                 height="1212"
                 loading="lazy"
-                alt="Formulario de reporte en el teléfono"
-              />
-              <img
-                src="assets/campo-chat.webp"
-                width="560"
-                height="1212"
-                loading="lazy"
-                alt="Canal de mensajes en el teléfono"
+                alt="Confirmación de novedad registrada en el teléfono"
               />
             </div>
-            <p class="nota" data-en="Screenshots use test data. Institutional details are hidden.">
-              Las capturas usan datos de prueba. Los datos de la institución están ocultos.
-            </p>
-            <details>
-              <summary data-en="The technical side">La parte técnica</summary>
-              <ul class="hechos">
-                <li data-en="Reports are saved on the phone and sent once when coverage returns.">
-                  El reporte se guarda en el teléfono y se envía una sola vez cuando vuelve la cobertura.
-                </li>
-                <li
-                  data-en="Live alerts carry no data: the channel only says something changed and the server decides who may see the detail."
-                >
-                  Los avisos en vivo no llevan datos: el canal solo dice que algo cambió y el servidor decide quién
-                  puede ver el detalle.
-                </li>
-                <li data-en="291 automated tests.">291 pruebas automáticas.</li>
-                <li>NestJS, React, PostgreSQL, WebSockets con Centrifugo, PWA</li>
-              </ul>
-            </details>
           </article>
 
-          <article class="aporte">
-            <h3 data-en="Invoices that come out right the first time">Facturas que salen bien a la primera</h3>
-            <p
-              data-en="I started Vuelo, the engine a company uses to issue electronic invoices to Ecuador's tax authority. My obsession there was a simple one: if the connection drops halfway, the customer must never end up with two invoices."
-            >
-              Inicié Vuelo, el motor con el que una empresa emite facturas electrónicas ante el SRI. Mi obsesión ahí fue
-              una sola: si la conexión se cae a la mitad, el cliente nunca debe terminar con dos facturas.
-            </p>
-            <details>
-              <summary data-en="The technical side">La parte técnica</summary>
-              <ul class="hechos">
-                <li data-en="Digital signature, queues and idempotent issuing.">
-                  Firma digital, colas y emisión idempotente.
-                </li>
-                <li data-en="Migration from MySQL to PostgreSQL with performance tuning.">
-                  Migración de MySQL a PostgreSQL con mejoras de rendimiento.
-                </li>
-                <li>Node.js, TypeScript, PostgreSQL, Redis</li>
-              </ul>
-            </details>
+          <article class="rasgo" data-aparece style="--i: 2">
+            <div class="rasgo__texto">
+              <span class="rasgo__etiqueta" data-en="In production">En producción</span>
+              <h3 data-en="One invoice. Never two.">Una factura. Nunca dos.</h3>
+              <p
+                data-en="I started Vuelo, the engine a company uses to issue electronic invoices to Ecuador's tax authority. If the connection drops halfway and the system retries, the customer still ends up with a single invoice."
+              >
+                Inicié Vuelo, el motor con el que una empresa emite facturas electrónicas ante el SRI. Si la conexión
+                se cae a la mitad y el sistema reintenta, el cliente igual termina con una sola factura.
+              </p>
+              <p class="rasgo__pila">Node.js, TypeScript, PostgreSQL, Redis</p>
+            </div>
+            <div class="rasgo__visual">
+              <div class="intentos" aria-hidden="true">
+                <div class="intentos__lado">
+                  <span class="ficha-mini" data-en="Attempt 1">Intento 1</span>
+                  <span class="ficha-mini ficha-mini--tachada" data-en="Attempt 2">Intento 2</span>
+                  <span class="ficha-mini ficha-mini--tachada" data-en="Attempt 3">Intento 3</span>
+                </div>
+                <span class="intentos__flecha"></span>
+                <span class="ficha-mini ficha-mini--ok" data-en="1 invoice">1 factura</span>
+              </div>
+            </div>
           </article>
 
-          <article class="aporte">
-            <h3 data-en="A team that grows">Un equipo que crece</h3>
-            <p
-              data-en="On Trackly, the internal platform my company uses for hours, staff loans and leave, I've written more code than anyone else. But what I value most from that project is having defined how it's built and having guided the junior developers who work on it."
-            >
-              En Trackly, la plataforma interna con la que mi empresa lleva horas, créditos y permisos, soy quien más
-              código ha escrito. Pero lo que más valoro de ese proyecto es haber definido cómo se construye y haber
-              acompañado a los desarrolladores junior que trabajan en él.
-            </p>
-            <details>
-              <summary data-en="The technical side">La parte técnica</summary>
-              <ul class="hechos">
-                <li data-en="Architecture, code review and mentoring.">Arquitectura, revisión de código y mentoría.</li>
-                <li data-en="Atomic approvals so two reviewers cannot collide; N+1 queries removed.">
-                  Aprobaciones atómicas para que dos revisores no choquen; consultas N+1 eliminadas.
+          <article class="rasgo" data-aparece style="--i: 3">
+            <div class="rasgo__texto">
+              <span class="rasgo__etiqueta" data-en="In production">En producción</span>
+              <h3 data-en="A team that grows.">Un equipo que crece.</h3>
+              <p
+                data-en="On Trackly, the internal platform my company uses for hours, staff loans and leave, I've written more code than anyone. What I value most is having defined how it's built and guided the junior developers who work on it."
+              >
+                En Trackly, la plataforma interna con la que mi empresa lleva horas, créditos y permisos, soy quien más
+                código ha escrito. Lo que más valoro es haber definido cómo se construye y haber acompañado a los
+                desarrolladores junior que trabajan en él.
+              </p>
+              <p class="rasgo__pila">Next.js, Prisma, PostgreSQL, Docker</p>
+            </div>
+            <div class="rasgo__visual">
+              <ul class="pasos">
+                <li>
+                  <b data-en="Architecture">Arquitectura</b
+                  ><span data-en="how the project is organised">cómo se organiza el proyecto</span>
                 </li>
-                <li>Next.js, Prisma, PostgreSQL, Docker</li>
+                <li>
+                  <b data-en="Mentoring">Mentoría</b
+                  ><span data-en="code reviews with junior developers">revisiones con desarrolladores junior</span>
+                </li>
+                <li>
+                  <b data-en="Reliability">Confiabilidad</b
+                  ><span data-en="approvals that never collide">aprobaciones que nunca chocan</span>
+                </li>
               </ul>
-            </details>
+            </div>
           </article>
+        </div>
+
+        <div class="control" id="control">
+          <button class="control__flecha" type="button" id="anterior" aria-label="Anterior">‹</button>
+          <div class="control__pista" id="puntos"></div>
+          <button class="control__flecha" type="button" id="siguiente" aria-label="Siguiente">›</button>
         </div>
       </section>
 
-      <section class="marco seccion idea" id="idea">
-        <div class="idea__texto">
-          <h2 data-en="One idea I keep coming back to">Una idea a la que siempre vuelvo</h2>
-          <p
-            data-en="Things fail: the signal drops, someone taps the button twice, a service doesn't answer. A good system assumes that from day one. This is how I like a report to behave when there's no coverage. Try it."
-          >
-            Las cosas fallan: se cae la señal, alguien toca el botón dos veces, un servicio no responde. Un buen sistema
-            lo da por hecho desde el primer día. Así me gusta que se comporte un reporte cuando no hay cobertura.
-            Pruébalo.
-          </p>
+      <section class="lienzo" id="sobre-mi">
+        <div class="marco editorial">
+          <div data-aparece>
+            <p class="editorial__kicker" data-en="Who I am">Quién soy</p>
+            <h2 data-en="Software is finished when someone uses it without calling you.">
+              El software está terminado cuando alguien lo usa sin llamarte.
+            </h2>
+            <div class="editorial__cuerpo">
+              <p
+                data-en="I started building systems for real clients while I was still studying IT engineering at PUCE in Ibarra. The first ones were small: an internal credit system for the university, inventory and costing for a local business."
+              >
+                Empecé a construir sistemas para clientes reales mientras estudiaba Ingeniería en TI en la PUCE de
+                Ibarra. Los primeros eran pequeños: un sistema de crédito interno para la universidad, inventario y
+                costos para un negocio local.
+              </p>
+              <p
+                data-en="Since 2025 I've worked at PapagayoDev on the backend of platforms for public institutions. It's work where a mistake isn't a bug report: it's a citizen charged twice or an officer who can't issue a ticket."
+              >
+                Desde 2025 trabajo en PapagayoDev, en el backend de plataformas para instituciones públicas. Es un
+                trabajo en el que un error no es un reporte de bug: es un ciudadano al que le cobraron dos veces o un
+                agente que no puede emitir una boleta.
+              </p>
+              <p
+                data-en="What I enjoy most is the part before the code: sitting down with whoever will use the system and finding out what really makes them lose time."
+              >
+                Lo que más disfruto es lo que pasa antes del código: sentarme con quien va a usar el sistema y
+                descubrir qué le hace perder tiempo de verdad.
+              </p>
+            </div>
+          </div>
+
+          <dl class="datos" data-aparece style="--i: 1">
+            <div>
+              <dt data-en="Today">Hoy</dt>
+              <dd data-en="Backend developer at PapagayoDev">Desarrollador backend en PapagayoDev</dd>
+            </div>
+            <div>
+              <dt data-en="I work with">Trabajo con</dt>
+              <dd>Node.js, TypeScript, NestJS, PostgreSQL, React</dd>
+            </div>
+            <div>
+              <dt data-en="Studied">Estudié</dt>
+              <dd data-en="IT Engineering, PUCE (2020–2024)">Ingeniería en TI, PUCE (2020–2024)</dd>
+            </div>
+            <div>
+              <dt data-en="Right now">Ahora mismo</dt>
+              <dd data-en="Building Flama, a tool for gas delivery routes, and preparing AWS Solutions Architect">
+                Construyendo Flama, una herramienta para rutas de reparto de gas, y preparando AWS Solutions Architect
+              </dd>
+            </div>
+            <div>
+              <dt data-en="Based in">Vivo en</dt>
+              <dd>Ibarra, Ecuador (UTC-5)</dd>
+            </div>
+          </dl>
         </div>
+      </section>
 
-        <section class="cola" id="cola" data-senal="no" aria-labelledby="cola-titulo">
-          <div class="cola__cabeza">
-            <h3 id="cola-titulo" data-en="A report with no coverage">Un reporte sin cobertura</h3>
-            <button class="interruptor" type="button" role="switch" aria-checked="false" id="senal">
-              <span id="senal-texto" data-en="No signal">Sin señal</span>
-              <span class="interruptor__riel" aria-hidden="true"></span>
-            </button>
-          </div>
+      <section class="banda" id="idea">
+        <div class="marco idea">
+          <h2 data-aparece data-en="Things fail. A good system expects it.">
+            Las cosas fallan. Un buen sistema lo da por hecho.
+          </h2>
+          <p
+            data-aparece
+            style="--i: 1"
+            data-en="The signal drops, someone taps twice, a service doesn't answer. This is how I like a report to behave with no coverage. Try it."
+          >
+            Se cae la señal, alguien toca dos veces, un servicio no responde. Así me gusta que se comporte un reporte
+            cuando no hay cobertura. Pruébalo.
+          </p>
 
-          <div class="carriles">
-            <div class="carril">
-              <h4><span data-en="On the phone">En el teléfono</span><span id="cuenta-telefono">0</span></h4>
-              <ul id="telefono"></ul>
-              <p class="carril__vacio" id="telefono-vacio" data-en="Nothing waiting.">Nada pendiente.</p>
+          <section class="cola" id="cola" data-senal="no" aria-labelledby="cola-titulo" data-aparece style="--i: 2">
+            <div class="cola__cabeza">
+              <h3 id="cola-titulo" data-en="A report with no coverage">Un reporte sin cobertura</h3>
+              <button class="interruptor" type="button" role="switch" aria-checked="false" id="senal">
+                <span id="senal-texto" data-en="No signal">Sin señal</span>
+                <span class="interruptor__riel" aria-hidden="true"></span>
+              </button>
             </div>
-            <div class="carril">
-              <h4><span data-en="On the server">En el servidor</span><span id="cuenta-servidor">0</span></h4>
-              <ul id="servidor"></ul>
-              <p class="carril__vacio" id="servidor-vacio" data-en="Nothing received yet.">Aún no llega nada.</p>
-            </div>
-          </div>
 
-          <div class="cola__pie">
-            <button class="boton boton--senal" type="button" id="reportar" data-en="Send a report">
-              Enviar un reporte
-            </button>
-            <button class="boton boton--fantasma" type="button" id="reenviar" data-en="Resend the last one">
-              Reenviar el último
-            </button>
-          </div>
-          <p class="cola__estado" id="estado" role="status" aria-live="polite"></p>
-        </section>
+            <div class="carriles">
+              <div class="carril">
+                <h4><span data-en="On the phone">En el teléfono</span><span id="cuenta-telefono">0</span></h4>
+                <ul id="telefono"></ul>
+                <p class="carril__vacio" id="telefono-vacio" data-en="Nothing waiting.">Nada pendiente.</p>
+              </div>
+              <div class="carril">
+                <h4><span data-en="On the server">En el servidor</span><span id="cuenta-servidor">0</span></h4>
+                <ul id="servidor"></ul>
+                <p class="carril__vacio" id="servidor-vacio" data-en="Nothing received yet.">Aún no llega nada.</p>
+              </div>
+            </div>
+
+            <div class="cola__pie">
+              <button class="pildora pildora--azul" type="button" id="reportar" data-en="Send a report">
+                Enviar un reporte
+              </button>
+              <button class="pildora pildora--linea" type="button" id="reenviar" data-en="Resend the last one">
+                Reenviar el último
+              </button>
+            </div>
+            <p class="cola__estado" id="estado" role="status" aria-live="polite"></p>
+          </section>
+        </div>
       </section>
     </main>
 
-    <footer class="contacto" id="contacto">
+    <footer class="cierre" id="contacto">
       <div class="marco">
-        <h2 data-en="Shall we talk?">¿Hablamos?</h2>
+        <h2 data-aparece data-en="Shall we talk?">¿Hablamos?</h2>
         <p
+          data-aparece
+          style="--i: 1"
           data-en="If you're building something people depend on and need a hand on the backend, I'd like to hear about it."
         >
           Si estás construyendo algo de lo que la gente depende y necesitas manos en el backend, me gustaría
           escucharlo.
         </p>
-        <div class="contacto__acciones">
-          <a class="boton boton--senal" href="https://www.linkedin.com/in/joelsanchezp/" rel="noopener">LinkedIn</a>
-          <a class="boton boton--fantasma" href="https://github.com/JoelSp01" rel="noopener">GitHub</a>
-          <a class="boton boton--fantasma" href="mailto:joeldesarrollador@gmail.com" data-en="Email">Correo</a>
+        <div class="cierre__acciones" data-aparece style="--i: 2">
+          <a class="pildora pildora--azul" href="https://www.linkedin.com/in/joelsanchezp/" rel="noopener">LinkedIn</a>
+          <a class="pildora pildora--linea" href="https://github.com/JoelSp01" rel="noopener">GitHub</a>
+          <a class="pildora pildora--linea" href="mailto:joeldesarrollador@gmail.com" data-en="Email">Correo</a>
         </div>
         <div class="pie">
           <span>© 2026 Joel Sánchez</span>
