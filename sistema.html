@@ -24,7 +24,7 @@
           <p class="heroe__kicker">Sistema de diseño</p>
           <h1 style="max-width: 15ch">Una galería blanca para mostrar trabajo.</h1>
           <p class="heroe__bajada">
-            Lienzo blanco, bandas gris niebla, tinta casi negra y un solo azul. Cuatro demostraciones interactivas ocupan el centro;
+            Lienzo blanco, bandas gris niebla, tinta casi negra y un solo azul. Diagramas de flujo que se animan solos ocupan el centro;
             el texto y los controles se quedan quietos alrededor.
           </p>
         </div>
@@ -68,9 +68,9 @@
           <div class="especimen">
             <div><small>Píldoras</small><div class="fila-componentes"><a class="pildora pildora--azul" href="#">Ver mi trabajo</a><a class="pildora pildora--linea" href="#">GitHub</a><a class="pildora pildora--azul pildora--chica" href="#">Hablemos</a><button class="pildora" disabled>Deshabilitada</button></div></div>
             <div><small>Enlace de texto</small><a href="#">Trayectoria completa en LinkedIn</a></div>
-            <div><small>Interruptor</small><div class="fila-componentes"><button class="interruptor" type="button" role="switch" aria-checked="false"><span>Sin señal</span><span class="interruptor__riel" aria-hidden="true"></span></button><button class="interruptor" type="button" role="switch" aria-checked="true"><span>Con señal</span><span class="interruptor__riel" aria-hidden="true"></span></button></div></div>
+            <div><small>Flujo animado</small><div class="flujo" style="--filas: 2; max-width: 34rem" aria-hidden="true"><span class="nodo nodo--entra" style="grid-row: 1; --d: 0s; background: #fff">Entrada A</span><span class="cable cable--entra" style="grid-row: 1; --d: 0s"></span><span class="cable cable--sale" style="grid-row: 1; --d: 0s"></span><span class="nodo nodo--sale" style="grid-row: 1; --d: 0s">Resultado A</span><span class="nodo nodo--entra" style="grid-row: 2; --d: 1.5s; background: #fff">Entrada B</span><span class="cable cable--entra" style="grid-row: 2; --d: 1.5s"></span><span class="cable cable--sale" style="grid-row: 2; --d: 1.5s"></span><span class="nodo nodo--sale" style="grid-row: 2; --d: 1.5s">Resultado B</span><span class="nodo nodo--centro" style="grid-row: 1 / -1"><b>Sistema</b><small>la regla</small></span></div></div>
             <div><small>Etiqueta de estado</small><span class="rasgo__etiqueta">En producción</span></div>
-            <div><small>Fila de reporte</small><div style="display: grid; gap: var(--e8); max-width: 22rem"><div class="reporte reporte--pendiente"><span>Reporte 1</span><span class="reporte__clave">a3f9-1c</span></div><div class="reporte reporte--registrado"><span>Reporte 2</span><span class="reporte__clave">7be0-42</span></div></div></div>
+            
             <div><small>Control del carrusel</small><div class="control" style="margin: 0; justify-content: flex-start"><button class="control__flecha" type="button" disabled>‹</button><div class="control__pista"><button class="control__punto" aria-current="true"></button><button class="control__punto"></button><button class="control__punto"></button></div><button class="control__flecha" type="button">›</button></div></div>
           </div>
         </div>
@@ -84,7 +84,7 @@
             <li>Tarjetas y medios con radio de 28 px. Botones siempre en píldora.</li>
             <li>El azul vivo solo rellena píldoras de acción; el azul normal es para enlaces de texto.</li>
             <li>Secciones separadas por 90 px. Espacios en múltiplos de 4 px.</li>
-            <li>Movimiento: entrada orquestada del héroe, paralaje suave de las capturas, aparición de cada bloque al llegar, cifras que cuentan y un carrusel con ajuste. Todo se apaga con «reducir movimiento».</li>
+            <li>Movimiento: entrada orquestada del héroe, flujos que se repiten solos, aparición de cada bloque al llegar, cifras que cuentan y un carrusel con ajuste. Nada exige pulsar botones. Todo se apaga con «reducir movimiento».</li>
           </ul>
         </div>
       </section>

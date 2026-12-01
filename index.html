@@ -60,126 +60,23 @@
           </div>
         </div>
 
-        <div class="demos" id="demos">
-          <div class="demos__tabs" role="tablist" aria-label="Demostraciones">
-            <button class="demos__tab" type="button" role="tab" aria-selected="true" data-demo="senal" data-en="No signal">Sin señal</button>
-            <button class="demos__tab" type="button" role="tab" aria-selected="false" data-demo="factura" data-en="One invoice, never two">Una factura, nunca dos</button>
-            <button class="demos__tab" type="button" role="tab" aria-selected="false" data-demo="aprobacion" data-en="Two reviewers at once">Dos revisores a la vez</button>
-            <button class="demos__tab" type="button" role="tab" aria-selected="false" data-demo="revision" data-en="Missing data, no pass">Si falta un dato, no pasa</button>
+        <div class="escena">
+          <div class="flujo flujo--heroe" style="--filas: 3" aria-hidden="true">
+            <span class="nodo nodo--entra" style="grid-row: 1; --d: 0.0s" data-en="Traffic officer">Agente de tránsito</span>
+            <span class="cable cable--entra" style="grid-row: 1; --d: 0.0s"></span>
+            <span class="cable cable--sale" style="grid-row: 1; --d: 0.0s"></span>
+            <span class="nodo nodo--sale" style="grid-row: 1; --d: 0.0s" data-en="Ticket recorded">Infracción registrada</span>
+            <span class="nodo nodo--entra" style="grid-row: 2; --d: 1.5s" data-en="Patrol with no signal">Patrulla sin señal</span>
+            <span class="cable cable--entra" style="grid-row: 2; --d: 1.5s"></span>
+            <span class="cable cable--sale" style="grid-row: 2; --d: 1.5s"></span>
+            <span class="nodo nodo--sale" style="grid-row: 2; --d: 1.5s" data-en="Report received">Reporte recibido</span>
+            <span class="nodo nodo--entra" style="grid-row: 3; --d: 3.0s" data-en="Payment counter">Ventanilla de cobro</span>
+            <span class="cable cable--entra" style="grid-row: 3; --d: 3.0s"></span>
+            <span class="cable cable--sale" style="grid-row: 3; --d: 3.0s"></span>
+            <span class="nodo nodo--sale" style="grid-row: 3; --d: 3.0s" data-en="A single invoice">Una sola factura</span>
+            <span class="nodo nodo--centro" style="grid-row: 1 / -1"><b data-en="Backend">Backend</b><small data-en="what I build">lo que construyo</small></span>
           </div>
-
-          <!-- 1. Reporte sin cobertura -->
-          <section class="cola demos__panel" id="cola" data-panel="senal" data-senal="no" aria-labelledby="cola-titulo">
-            <div class="cola__cabeza">
-              <div>
-                <h2 id="cola-titulo" data-en="A report with no coverage">Un reporte sin cobertura</h2>
-                <p class="cola__origen" data-en="The idea behind my field reporting platform">La idea detrás de mi plataforma de reportes de campo</p>
-              </div>
-              <button class="interruptor" type="button" role="switch" aria-checked="false" id="senal">
-                <span id="senal-texto" data-en="No signal">Sin señal</span>
-                <span class="interruptor__riel" aria-hidden="true"></span>
-              </button>
-            </div>
-            <div class="carriles">
-              <div class="carril">
-                <h4><span data-en="On the phone">En el teléfono</span><span id="cuenta-telefono">0</span></h4>
-                <ul id="telefono"></ul>
-                <p class="carril__vacio" id="telefono-vacio" data-en="Nothing waiting.">Nada pendiente.</p>
-              </div>
-              <div class="carril">
-                <h4><span data-en="On the server">En el servidor</span><span id="cuenta-servidor">0</span></h4>
-                <ul id="servidor"></ul>
-                <p class="carril__vacio" id="servidor-vacio" data-en="Nothing received yet.">Aún no llega nada.</p>
-              </div>
-            </div>
-            <div class="cola__pie">
-              <button class="pildora pildora--azul" type="button" id="reportar" data-en="Send a report">Enviar un reporte</button>
-              <button class="pildora pildora--linea" type="button" id="reenviar" data-en="Resend the last one">Reenviar el último</button>
-            </div>
-            <p class="cola__estado" id="estado" role="status" aria-live="polite"></p>
-          </section>
-
-          <!-- 2. Una factura, nunca dos -->
-          <section class="cola demos__panel" data-panel="factura" hidden aria-labelledby="f-titulo">
-            <div class="cola__cabeza">
-              <div>
-                <h2 id="f-titulo" data-en="One invoice. Never two.">Una factura. Nunca dos.</h2>
-                <p class="cola__origen" data-en="The idea behind Vuelo, an e-invoicing engine">La idea detrás de Vuelo, un motor de facturación electrónica</p>
-              </div>
-              <button class="interruptor" type="button" role="switch" aria-checked="true" id="f-red">
-                <span id="f-red-texto" data-en="Unstable connection">Conexión inestable</span>
-                <span class="interruptor__riel interruptor__riel--aviso" aria-hidden="true"></span>
-              </button>
-            </div>
-            <div class="carriles">
-              <div class="carril">
-                <h4><span data-en="Send attempts">Intentos de envío</span><span id="f-intentos">0</span></h4>
-                <ul id="f-lista"></ul>
-                <p class="carril__vacio" id="f-lista-vacio" data-en="Nothing sent yet.">Aún no envías nada.</p>
-              </div>
-              <div class="carril">
-                <h4><span data-en="Invoices issued">Facturas emitidas</span><span id="f-total">0</span></h4>
-                <ul id="f-facturas"></ul>
-                <p class="carril__vacio" id="f-facturas-vacio" data-en="None yet.">Ninguna todavía.</p>
-              </div>
-            </div>
-            <div class="cola__pie">
-              <button class="pildora pildora--azul" type="button" id="f-emitir" data-en="Issue an invoice">Emitir una factura</button>
-            </div>
-            <p class="cola__estado" id="f-estado" role="status" aria-live="polite"></p>
-          </section>
-
-          <!-- 3. Dos revisores a la vez -->
-          <section class="cola demos__panel" data-panel="aprobacion" hidden aria-labelledby="a-titulo">
-            <div class="cola__cabeza">
-              <div>
-                <h2 id="a-titulo" data-en="Two reviewers, one approval.">Dos revisores, una aprobación.</h2>
-                <p class="cola__origen" data-en="The idea behind Trackly, an internal hours and leave platform">La idea detrás de Trackly, una plataforma interna de horas y permisos</p>
-              </div>
-              <span class="sello" id="a-sello" data-estado="pendiente">Pendiente</span>
-            </div>
-            <div class="solicitud">
-              <b data-en="Leave request · 2 days">Solicitud de permiso · 2 días</b>
-              <span id="a-detalle" data-en="Waiting for a reviewer">Esperando a un revisor</span>
-            </div>
-            <div class="carriles">
-              <div class="carril carril--corto" id="a-ana">
-                <h4><span data-en="Reviewer A">Revisora A</span></h4>
-                <p class="carril__vacio" data-res></p>
-                <button class="pildora pildora--linea pildora--chica" type="button" data-revisor="A" data-en="Approve">Aprobar</button>
-              </div>
-              <div class="carril carril--corto" id="a-luis">
-                <h4><span data-en="Reviewer B">Revisor B</span></h4>
-                <p class="carril__vacio" data-res></p>
-                <button class="pildora pildora--linea pildora--chica" type="button" data-revisor="B" data-en="Approve">Aprobar</button>
-              </div>
-            </div>
-            <div class="cola__pie">
-              <button class="pildora pildora--azul" type="button" id="a-ambos" data-en="Both approve at once">Aprobar los dos a la vez</button>
-              <button class="pildora pildora--linea" type="button" id="a-reiniciar" data-en="Start over">Reiniciar</button>
-            </div>
-            <p class="cola__estado" id="a-estado" role="status" aria-live="polite"></p>
-          </section>
-
-          <!-- 4. Si falta un dato, no pasa -->
-          <section class="cola demos__panel" data-panel="revision" hidden aria-labelledby="r-titulo">
-            <div class="cola__cabeza">
-              <div>
-                <h2 id="r-titulo" data-en="If a reading is missing, it doesn't pass.">Si falta una lectura, no aprueba.</h2>
-                <p class="cola__origen" data-en="The idea behind SIGTRA's vehicle inspection grading">La idea detrás de la calificación de revisión vehicular de SIGTRA</p>
-              </div>
-              <span class="sello" id="r-sello" data-estado="pendiente">—</span>
-            </div>
-            <div class="lecturas" id="r-lecturas"></div>
-            <div class="cola__pie">
-              <button class="pildora pildora--azul" type="button" id="r-otro" data-en="Inspect another vehicle">Revisar otro vehículo</button>
-            </div>
-            <p class="cola__estado" id="r-estado" role="status" aria-live="polite"></p>
-          </section>
         </div>
-        <p class="nota-capturas marco" data-en="Four ideas from systems I've built, rewritten from scratch for this page. Tap them.">
-          Cuatro ideas de sistemas que he construido, reescritas desde cero para esta página. Tócalas.
-        </p>
       </header>
 
       <nav class="anclas marco" aria-label="Secciones">
@@ -209,7 +106,20 @@
               </p>
               <p class="rasgo__pila">Node.js, TypeScript, MySQL, Redis, Angular, Kotlin</p>
             </div>
-            <div class="rasgo__visual">
+            <div class="rasgo__visual rasgo__visual--pila">
+              <div class="flujo flujo--compacto" style="--filas: 4" aria-hidden="true">
+                <span class="nodo nodo--entra" style="grid-row: 1; --d: 0.0s" data-en="Brakes">Frenos</span>
+                <span class="cable cable--entra" style="grid-row: 1; --d: 0.0s"></span>
+                <span class="nodo nodo--entra" style="grid-row: 2; --d: 1.5s" data-en="Lights">Luces</span>
+                <span class="cable cable--entra" style="grid-row: 2; --d: 1.5s"></span>
+                <span class="nodo nodo--entra" style="grid-row: 3; --d: 3.0s" data-en="Emissions">Emisiones</span>
+                <span class="cable cable--entra" style="grid-row: 3; --d: 3.0s"></span>
+                <span class="nodo nodo--entra nodo--duda" style="grid-row: 4; --d: 4.5s" data-en="Suspension">Suspensión</span>
+                <span class="cable cable--entra" style="grid-row: 4; --d: 4.5s"></span>
+                <span class="nodo nodo--centro" style="grid-row: 1 / -1"><b data-en="Rules engine">Motor de reglas</b><small data-en="a reading is missing">falta una lectura</small></span>
+                <span class="cable cable--sale" style="grid-row: 1 / -1; --d: 0s"></span>
+                <span class="nodo nodo--sale nodo--unico" style="grid-row: 1 / -1; --d: 0s"><b data-en="Not passed">No aprueba</b><small data-en="a person decides">decide una persona</small></span>
+              </div>
               <dl class="cifras">
                 <div>
                   <dd data-cuenta="190000">190.000+</dd>
@@ -271,15 +181,17 @@
               </p>
               <p class="rasgo__pila">Node.js, TypeScript, PostgreSQL, Redis</p>
             </div>
-            <div class="rasgo__visual">
-              <div class="intentos" aria-hidden="true">
-                <div class="intentos__lado">
-                  <span class="ficha-mini" data-en="Attempt 1">Intento 1</span>
-                  <span class="ficha-mini ficha-mini--tachada" data-en="Attempt 2">Intento 2</span>
-                  <span class="ficha-mini ficha-mini--tachada" data-en="Attempt 3">Intento 3</span>
-                </div>
-                <span class="intentos__flecha"></span>
-                <span class="ficha-mini ficha-mini--ok" data-en="1 invoice">1 factura</span>
+            <div class="rasgo__visual rasgo__visual--lleno">
+              <div class="flujo" style="--filas: 3" aria-hidden="true">
+                <span class="nodo nodo--entra" style="grid-row: 1; --d: 0.0s" data-en="Attempt 1 · no reply">Intento 1 · sin respuesta</span>
+                <span class="cable cable--entra" style="grid-row: 1; --d: 0.0s"></span>
+                <span class="nodo nodo--entra nodo--tenue" style="grid-row: 2; --d: 1.5s" data-en="Attempt 2 · retry">Intento 2 · reintento</span>
+                <span class="cable cable--entra" style="grid-row: 2; --d: 1.5s"></span>
+                <span class="nodo nodo--entra nodo--tenue" style="grid-row: 3; --d: 3.0s" data-en="Attempt 3 · retry">Intento 3 · reintento</span>
+                <span class="cable cable--entra" style="grid-row: 3; --d: 3.0s"></span>
+                <span class="nodo nodo--centro" style="grid-row: 1 / -1"><b data-en="Same key">Misma clave</b><small data-en="the server recognises it">el servidor la reconoce</small></span>
+                <span class="cable cable--sale" style="grid-row: 1 / -1; --d: 0s"></span>
+                <span class="nodo nodo--sale nodo--unico" style="grid-row: 1 / -1; --d: 0s"><b data-en="1 invoice">1 factura</b><small data-en="never two">nunca dos</small></span>
               </div>
             </div>
           </article>
@@ -297,21 +209,18 @@
               </p>
               <p class="rasgo__pila">Next.js, Prisma, PostgreSQL, Docker</p>
             </div>
-            <div class="rasgo__visual">
-              <ul class="pasos">
-                <li>
-                  <b data-en="Architecture">Arquitectura</b
-                  ><span data-en="how the project is organised">cómo se organiza el proyecto</span>
-                </li>
-                <li>
-                  <b data-en="Mentoring">Mentoría</b
-                  ><span data-en="code reviews with junior developers">revisiones con desarrolladores junior</span>
-                </li>
-                <li>
-                  <b data-en="Reliability">Confiabilidad</b
-                  ><span data-en="approvals that never collide">aprobaciones que nunca chocan</span>
-                </li>
-              </ul>
+            <div class="rasgo__visual rasgo__visual--lleno">
+              <div class="flujo" style="--filas: 2" aria-hidden="true">
+                <span class="nodo nodo--entra" style="grid-row: 1; --d: 0.0s" data-en="Reviewer A approves">Revisora A aprueba</span>
+                <span class="cable cable--entra" style="grid-row: 1; --d: 0.0s"></span>
+                <span class="cable cable--sale" style="grid-row: 1; --d: 0.0s"></span>
+                <span class="nodo nodo--sale" style="grid-row: 1; --d: 0.0s" data-en="Recorded">Queda registrada</span>
+                <span class="nodo nodo--entra" style="grid-row: 2; --d: 1.5s" data-en="Reviewer B approves">Revisor B aprueba</span>
+                <span class="cable cable--entra" style="grid-row: 2; --d: 1.5s"></span>
+                <span class="cable cable--sale" style="grid-row: 2; --d: 1.5s"></span>
+                <span class="nodo nodo--sale" style="grid-row: 2; --d: 1.5s" data-en="Notice: already approved">Aviso: ya estaba aprobada</span>
+                <span class="nodo nodo--centro" style="grid-row: 1 / -1"><b data-en="One request">Una solicitud</b><small data-en="accepts a single approval">solo admite una aprobación</small></span>
+              </div>
             </div>
           </article>
         </div>
