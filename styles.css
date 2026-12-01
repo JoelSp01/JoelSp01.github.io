@@ -1931,3 +1931,374 @@ p {
     box-shadow: none;
   }
 }
+
+/* ------------------------------------------------------------
+   v6: amplitud. Cinta de módulos y un visual distinto por tarjeta
+------------------------------------------------------------ */
+.chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  background: var(--niebla);
+  font-size: var(--t-cuerpo);
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.chip--niebla {
+  font-size: var(--t-chico);
+  padding: 0.5rem 0.875rem;
+}
+
+/* Cinta de la portada */
+.cinta {
+  margin-top: 3.25rem;
+  display: grid;
+  gap: var(--e12);
+  opacity: 0;
+  animation: aparecer 1200ms var(--curva) 500ms forwards;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.cinta__fila {
+  overflow: hidden;
+}
+
+.cinta__pista {
+  display: flex;
+  gap: var(--e12);
+  width: max-content;
+  padding-right: var(--e12);
+  animation: deslizar 70s linear infinite;
+}
+
+.cinta__fila--reversa .cinta__pista {
+  animation-direction: reverse;
+  animation-duration: 82s;
+}
+
+.cinta:hover .cinta__pista {
+  animation-play-state: paused;
+}
+
+.cinta .chip {
+  transition: background var(--rapido) var(--curva), color var(--rapido) var(--curva),
+    transform var(--rapido) var(--resorte);
+}
+
+.cinta .chip:hover {
+  background: var(--tinta);
+  color: #fff;
+  transform: scale(1.05);
+}
+
+@keyframes deslizar {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Etiqueta de proyecto en proceso */
+.rasgo__etiqueta--proceso {
+  color: var(--azul);
+}
+
+/* Mosaico de módulos (Trackly) */
+.mosaico {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-rows: minmax(5rem, 1fr);
+  gap: var(--e12);
+}
+
+.tesela {
+  display: flex;
+  align-items: flex-end;
+  padding: var(--e16);
+  border-radius: var(--radio-nav);
+  background: var(--niebla);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  animation: destacar 10s var(--curva) infinite;
+  animation-delay: calc(var(--n) * 1s);
+}
+
+@keyframes destacar {
+  0%,
+  100% {
+    background: var(--niebla);
+    color: var(--tinta);
+    transform: none;
+  }
+  3% {
+    background: var(--tinta);
+    color: #fff;
+    transform: scale(1.04);
+  }
+  9% {
+    background: var(--tinta);
+    color: #fff;
+    transform: none;
+  }
+  14% {
+    background: var(--niebla);
+    color: var(--tinta);
+  }
+}
+
+/* Riel de pasos (Vuelo) */
+.rasgo__visual--centro {
+  grid-template-rows: 1fr auto;
+  align-items: center;
+}
+
+.riel {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-self: center;
+}
+
+.riel__linea {
+  position: absolute;
+  top: 0.875rem;
+  left: 12.5%;
+  right: 12.5%;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--control);
+  overflow: hidden;
+}
+
+.riel__linea::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--azul-vivo);
+  transform-origin: left;
+  animation: llenar 7s var(--curva) infinite;
+}
+
+@keyframes llenar {
+  0% {
+    transform: scaleX(0);
+  }
+  60%,
+  90% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+.riel__paso {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--e12);
+  text-align: center;
+}
+
+.riel__paso i {
+  width: 1.875rem;
+  height: 1.875rem;
+  border-radius: 50%;
+  background: var(--blanco);
+  box-shadow: inset 0 0 0 3px var(--control);
+  animation: marcar 7s var(--curva) infinite;
+  animation-delay: calc(var(--n) * 1.4s);
+}
+
+.riel__paso b {
+  font-family: var(--display);
+  font-size: clamp(0.9375rem, 1.7vw, 1.3125rem);
+  line-height: 1.15;
+  max-width: 9ch;
+}
+
+@keyframes marcar {
+  0%,
+  100% {
+    background: var(--blanco);
+    box-shadow: inset 0 0 0 3px var(--control);
+    transform: none;
+  }
+  4% {
+    background: var(--azul-vivo);
+    box-shadow: inset 0 0 0 3px var(--azul-vivo);
+    transform: scale(1.25);
+  }
+  10%,
+  68% {
+    background: var(--azul-vivo);
+    box-shadow: inset 0 0 0 3px var(--azul-vivo);
+    transform: none;
+  }
+  80% {
+    background: var(--blanco);
+    box-shadow: inset 0 0 0 3px var(--control);
+  }
+}
+
+.etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e8);
+}
+
+/* Voz (agente) */
+.voz {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: var(--e28);
+  align-items: center;
+}
+
+.onda {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px;
+  height: 100%;
+  min-height: 9rem;
+  background: var(--tinta);
+  border-radius: var(--radio-tarjeta);
+  padding: var(--e28);
+}
+
+.onda i {
+  flex: 1;
+  max-width: 8px;
+  height: 14%;
+  border-radius: 8px;
+  background: #fff;
+  animation: vibrar 1.25s ease-in-out infinite;
+  animation-delay: calc(var(--n) * -0.137s);
+}
+
+.onda i:nth-child(3n) {
+  animation-duration: 0.95s;
+}
+
+.onda i:nth-child(4n + 1) {
+  animation-duration: 1.6s;
+  background: #6cb4ff;
+}
+
+@keyframes vibrar {
+  0%,
+  100% {
+    height: 12%;
+  }
+  50% {
+    height: 88%;
+  }
+}
+
+.burbujas {
+  display: grid;
+  gap: var(--e12);
+}
+
+.burbuja {
+  justify-self: start;
+  max-width: 100%;
+  padding: 0.75rem 1.125rem;
+  border-radius: 20px 20px 20px 6px;
+  background: var(--niebla);
+  font-size: var(--t-cuerpo);
+  line-height: 1.25;
+  opacity: 0;
+  animation: hablar 9s var(--curva) infinite;
+  animation-delay: calc(var(--n) * 1.6s);
+}
+
+.burbuja--persona {
+  justify-self: end;
+  border-radius: 20px 20px 6px 20px;
+  background: var(--azul-vivo);
+  color: #fff;
+}
+
+@keyframes hablar {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  5%,
+  82% {
+    opacity: 1;
+    transform: none;
+  }
+  90%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@media (max-width: 52rem) {
+  .chip {
+    font-size: var(--t-chico);
+    padding: 0.625rem 1rem;
+  }
+
+  .mosaico {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(3.25rem, 1fr);
+    gap: var(--e8);
+  }
+
+  .tesela {
+    padding: var(--e12);
+    font-size: var(--t-nav);
+    border-radius: 12px;
+  }
+
+  .voz {
+    grid-template-columns: 1fr;
+    gap: var(--e16);
+  }
+
+  .onda {
+    min-height: 6rem;
+    padding: var(--e16);
+    border-radius: var(--radio-nav);
+  }
+
+  .burbuja {
+    font-size: var(--t-chico);
+  }
+
+  .riel__paso b {
+    font-size: var(--t-nav);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinta {
+    opacity: 1;
+  }
+
+  .burbuja {
+    opacity: 1;
+  }
+
+  .onda i {
+    height: 45%;
+  }
+
+  .riel__linea::after {
+    transform: none;
+  }
+}
