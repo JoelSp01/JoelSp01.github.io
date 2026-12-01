@@ -855,3 +855,272 @@ p {
     transition-duration: 1ms !important;
   }
 }
+
+/* ------------------------------------------------------------
+   Versión 2: más persona, menos ficha técnica
+------------------------------------------------------------ */
+.portada--persona {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  align-items: center;
+}
+
+.portada--persona h1 {
+  font-size: clamp(3.25rem, 9vw, 7rem);
+  font-stretch: 84%;
+}
+
+.portada .portada__frase {
+  margin-top: var(--e6);
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--tinta);
+  max-width: 24ch;
+}
+
+.portada--persona .portada__texto p:not(.portada__frase) {
+  font-size: var(--t-m);
+  line-height: 1.55;
+  max-width: 46ch;
+  margin-top: var(--e4);
+}
+
+.retrato {
+  margin: 0;
+  position: relative;
+  justify-self: end;
+  width: min(100%, 22rem);
+}
+
+.retrato::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--senal);
+  border-radius: var(--radio-l);
+  transform: translate(-1.1rem, 1.1rem) rotate(-3deg);
+}
+
+.retrato img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radio-l);
+  transition: transform var(--medio) var(--curva);
+}
+
+.retrato:hover img {
+  transform: translate(0.35rem, -0.35rem) rotate(1.2deg);
+}
+
+.retrato figcaption {
+  position: relative;
+  margin-top: var(--e12);
+  font-size: var(--t-s);
+  color: var(--tinta-suave);
+  text-align: right;
+}
+
+/* Quién soy */
+.sobre {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: var(--e8) var(--e12);
+  align-items: start;
+}
+
+.sobre > h2 {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
+.sobre__texto {
+  display: grid;
+  gap: var(--e6);
+}
+
+.sobre__texto p {
+  font-size: var(--t-l);
+  line-height: 1.45;
+  max-width: 36ch;
+}
+
+.sobre__texto p + p {
+  font-size: var(--t-m);
+  line-height: 1.6;
+  color: var(--tinta-suave);
+  max-width: 54ch;
+}
+
+.ficha {
+  margin: 0;
+  background: var(--hoja);
+  border-radius: var(--radio-m);
+  padding: var(--e2) var(--e6);
+}
+
+.ficha > div {
+  padding-block: var(--e4);
+  border-top: 1px solid var(--linea);
+}
+
+.ficha > div:first-child {
+  border-top: 0;
+}
+
+.ficha dt {
+  font-size: var(--t-xs);
+  color: var(--tinta-suave);
+}
+
+.ficha dd {
+  margin: 2px 0 0;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+/* En qué he aportado */
+.aportes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--e16) var(--e12);
+}
+
+.aporte h3 {
+  font-size: var(--t-xl);
+  font-stretch: 88%;
+  padding-top: var(--e4);
+  border-top: 4px solid var(--senal);
+  max-width: 14ch;
+}
+
+.aporte > p {
+  margin-top: var(--e4);
+  max-width: 50ch;
+}
+
+.aporte .nota {
+  margin-top: var(--e3);
+}
+
+.aporte__capturas {
+  display: grid;
+  grid-template-columns: 2.2fr 0.72fr 0.72fr;
+  gap: var(--e3);
+  align-items: end;
+  margin-top: var(--e6);
+}
+
+.aporte__capturas img {
+  width: 100%;
+  border-radius: var(--radio-s);
+  box-shadow: 0 14px 30px -18px rgb(16 27 54 / 0.6);
+}
+
+details {
+  margin-top: var(--e6);
+}
+
+summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e2);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: var(--t-s);
+  list-style: none;
+  padding: var(--e2) var(--e4);
+  border: 1.5px solid var(--tinta);
+  border-radius: 999px;
+  transition: background var(--rapido) var(--curva), color var(--rapido) var(--curva);
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::after {
+  content: "+";
+  font-family: var(--display);
+  font-size: 1.1em;
+  line-height: 1;
+  transition: transform var(--medio) var(--curva);
+}
+
+details[open] summary {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+details[open] summary::after {
+  transform: rotate(45deg);
+}
+
+details .hechos {
+  margin-top: var(--e4);
+  font-size: var(--t-s);
+  color: var(--tinta-suave);
+  animation: caer var(--medio) var(--curva);
+}
+
+/* Una idea */
+.idea {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: var(--e12);
+  align-items: center;
+}
+
+.idea h2 {
+  font-size: var(--t-xl);
+  max-width: 12ch;
+}
+
+.idea__texto p {
+  margin-top: var(--e6);
+  color: var(--tinta-suave);
+  max-width: 40ch;
+}
+
+.cola__cabeza h3 {
+  font-size: var(--t-l);
+  line-height: 1.15;
+  max-width: 14ch;
+}
+
+.carril h4 {
+  margin: 0;
+  font-family: var(--texto);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  color: rgb(255 255 255 / 0.7);
+  display: flex;
+  justify-content: space-between;
+}
+
+@media (max-width: 60rem) {
+  .portada--persona,
+  .sobre,
+  .aportes,
+  .idea {
+    grid-template-columns: 1fr;
+  }
+
+  .retrato {
+    justify-self: start;
+    width: min(70%, 16rem);
+    order: -1;
+    margin-left: 1.1rem;
+  }
+
+  .retrato figcaption {
+    text-align: left;
+  }
+
+  .aportes {
+    gap: var(--e12);
+  }
+}
