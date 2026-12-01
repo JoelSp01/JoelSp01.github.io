@@ -9,6 +9,10 @@ function aplicarIdioma(nuevo) {
     if (!el.dataset.es) el.dataset.es = el.textContent.trim().replace(/\s+/g, ' ');
     el.textContent = nuevo === 'en' ? el.dataset.en : el.dataset.es;
   });
+  document.querySelectorAll('[data-href-en]').forEach((el) => {
+    if (!el.dataset.hrefEs) el.dataset.hrefEs = el.getAttribute('href');
+    el.setAttribute('href', nuevo === 'en' ? el.dataset.hrefEn : el.dataset.hrefEs);
+  });
   if (botonIdioma) {
     botonIdioma.textContent = nuevo === 'en' ? 'ES' : 'EN';
     botonIdioma.setAttribute('aria-label', nuevo === 'en' ? 'Cambiar a español' : 'Switch to English');
